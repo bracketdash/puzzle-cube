@@ -1,0 +1,103 @@
+/* Cube Solver: only what's particular to this app.
+   The frame, controls and panels come from Playset (playset.css). */
+
+.stage[hidden], .entry[hidden], .side[hidden], .plan[hidden] { display: none; }
+
+[data-color="0"] { --c: #f8f8f4; --ink: #20262c; }
+[data-color="1"] { --c: #bf2026; --ink: #fff; }
+[data-color="2"] { --c: #1c8743; --ink: #fff; }
+[data-color="3"] { --c: #f7d634; --ink: #20262c; }
+[data-color="4"] { --c: #f58220; --ink: #20262c; }
+[data-color="5"] { --c: #1d5cc0; --ink: #fff; }
+
+/* ---------- the cube ---------- */
+
+.stage {
+  --s: 62px;
+  cursor: grab;
+  display: grid;
+  height: calc(var(--s) * 5.1);
+  overflow: hidden;
+  perspective: calc(var(--s) * 16);
+  place-items: center;
+  touch-action: none;
+  user-select: none;
+}
+
+.cube { height: 0; position: relative; transform-style: preserve-3d; transition: transform 0.35s ease; width: 0; }
+.cube.looking { transition: none; }
+
+.cubie { height: 0; left: 0; position: absolute; top: 0; transform-style: preserve-3d; width: 0; }
+
+.face {
+  backface-visibility: hidden;
+  background: #15181c;
+  border-radius: calc(var(--s) * 0.05);
+  box-shadow: 0 0 0 0.7px #15181c; /* (or the page shows through between the pieces) */
+  height: var(--s);
+  left: calc(var(--s) / -2);
+  position: absolute;
+  top: calc(var(--s) / -2);
+  width: var(--s);
+}
+
+.face i {
+  background: var(--c);
+  border-radius: calc(var(--s) * 0.13);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14);
+  inset: 5.5%;
+  position: absolute;
+}
+
+/* ---------- putting in colors ---------- */
+
+.palette { display: grid; gap: 6px; grid-template-columns: repeat(6, 1fr); margin: 0 auto var(--ps-space-4); max-width: 420px; }
+
+.swatch { border: 2px solid transparent; border-radius: var(--ps-radius); display: grid; gap: 2px; justify-items: center; padding: 6px 2px 4px; }
+.swatch i, .cell { background: var(--c, var(--ps-surface-2)); border-radius: 5px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.22); color: var(--ink); font-style: normal; font-weight: var(--ps-weight-bold); }
+.swatch i { display: grid; height: 34px; place-items: center; width: 34px; }
+.swatch span { color: var(--ps-muted); font-size: var(--ps-text-xs); font-variant-numeric: tabular-nums; }
+.swatch[aria-pressed="true"] { background: var(--ps-accent-soft); border-color: var(--ps-accent); }
+
+.net { aspect-ratio: 12.4 / 9.3; display: grid; gap: 2px; grid-template: repeat(9, 1fr) / repeat(12, 1fr); margin: 0 auto; max-width: 560px; padding-right: 9px; padding-bottom: 6px; }
+/* A little room between the sides */
+.cell { display: grid; font-size: 12px; line-height: 1; min-width: 0; place-items: center; padding: 0; transform: translate(calc(var(--dx) * 3px), calc(var(--dy) * 3px)); }
+.cell:not([data-color]) { box-shadow: inset 0 0 0 1.5px var(--ps-line-strong); }
+.cell:disabled { opacity: 1; }
+.cell.bad { box-shadow: 0 0 0 3px var(--ps-danger, #c62828); z-index: 1; }
+.cell:focus-visible, .move:focus-visible, .swatch:focus-visible { outline: 3px solid var(--ps-accent); outline-offset: 1px; z-index: 2; }
+#hint { min-height: 2.9em; }
+#hint.wrong { color: var(--ps-ink); font-weight: var(--ps-weight-medium); }
+
+/* ---------- the moves ---------- */
+
+#doing { flex-wrap: nowrap; }
+#next { min-width: 118px; }
+#way { margin: var(--ps-space-4) 0; }
+
+.plan { margin-bottom: var(--ps-space-4); }
+.plan h2 { font-size: var(--ps-text-md); margin: 0 0 var(--ps-space-1); }
+.plan p { margin: 0 0 var(--ps-space-3); }
+
+.moves { display: flex; flex-wrap: wrap; gap: 4px; }
+.move { border-radius: 6px; color: var(--ps-text); font-weight: var(--ps-weight-medium); min-height: 32px; min-width: 36px; padding: 0 5px; text-align: center; }
+.move:hover { background: var(--ps-surface-2); }
+.move.past { color: var(--ps-muted); }
+.move.now { background: var(--ps-accent); color: var(--ps-accent-text); }
+
+.stages { display: grid; gap: 4px; grid-auto-columns: 1fr; grid-auto-flow: column; list-style: none; margin: var(--ps-space-4) 0 0; padding: 0; }
+.stages li { background: var(--ps-line-strong); border-radius: 3px; height: 6px; }
+.stages .past { background: var(--ps-piece-green); }
+.stages .now { background: var(--ps-accent); }
+
+.turns { display: grid; gap: 6px; grid-template-columns: repeat(6, 1fr); margin-bottom: var(--ps-space-4); }
+.turns button { min-width: 0; padding-left: 0; padding-right: 0; }
+.tools { margin-bottom: var(--ps-space-4); }
+
+@media (max-width: 339px) { .stage { --s: 54px; } }
+
+/* As big as the height allows, with the lines above and below it */
+@media (min-width: 960px) {
+  .stage { --s: min(98px, (100dvh / var(--ps-zoom) - 236px) / 5.1); }
+  .plan { min-height: 168px; }
+}

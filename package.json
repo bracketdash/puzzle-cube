@@ -1,0 +1,9 @@
+{
+  "name": "cube-solver",
+  "private": true,
+  "description": "Put in the colors of your 3×3 cube and see how to solve it, one turn at a time: a quick way, or the beginner's way with the reasons.",
+  "scripts": {
+    "test": "node --test",
+    "stamp": "node tools/stamp.js"
+  }
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cube Solver</title>
+    <meta name="description" content="Put in the colors of your 3×3 cube and see how to solve it, one turn at a time: a quick way, or the beginner's way with the reasons." />
+    <link rel="icon" href="https://bracketdash.github.io/hatchlings/images/egg.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/playset@^1.4/playset.css" />
+    <link rel="stylesheet" href="https://bracketdash.github.io/hatchlings/plugs.css" />
+    <link rel="stylesheet" href="styles.css?v=abdc0e7b" />
+    <script>try { document.documentElement.dataset.psTheme = localStorage.getItem("ps-theme") || "auto"; } catch (e) { document.documentElement.dataset.psTheme = "auto"; }</script>
+    <meta name="theme-color" content="#28343f" />
+  </head>
+  <body>
+    <main class="ps-app">
+      <header class="ps-header">
+        <a class="ps-home egg" href="https://bracketdash.github.io/hatchlings/" aria-label="All Hatchlings" title="All Hatchlings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1.8c4.4 0 7.8 6.3 7.8 11.6a7.8 7.8 0 0 1-15.6 0C4.2 8.1 7.6 1.8 12 1.8z" /><path d="M4.4 11.8l3.4 2.7 2.7-3.3 3 3.3 2.7-3.3 3.4 2.6" /></svg>
+        </a>
+        <h1>Cube Solver</h1>
+        <div class="ps-header__tools">
+          <ps-help>
+            <h2>How it works</h2>
+            <p>Put in the colors of your cube and it shows how to solve it, one turn at a time. Or scramble the one on the page and play with that.</p>
+            <h3>Putting in your cube</h3>
+            <ol>
+              <li>Hold your cube with the white middle on top and the green middle toward you. The middles never move, so they're filled in already.</li>
+              <li>Tap <b>Enter colors</b>. Pick a color, then tap everywhere it goes. The picture is the cube unfolded.</li>
+              <li>Look straight at each side to copy it. For the red, blue and orange sides, turn the cube around with white still on top. For the top and bottom, start from green facing you and tip the cube.</li>
+            </ol>
+            <h3>Solving it</h3>
+            <ul>
+              <li><b>Quick</b> is about 20 moves. It's short, but there's no way to see why it works until the end.</li>
+              <li><b>Beginner's way</b> goes in stages, and says what each part is for. It's longer, and it's the one to learn from.</li>
+              <li>Hold your cube the way it says and copy each turn. <b>Back</b> takes one back.</li>
+              <li><b>Auto</b> makes the turns by itself.</li>
+            </ul>
+            <h3>Reading the moves</h3>
+            <p><b>R</b> is a quarter turn of the right side, clockwise as if you were looking straight at that side. <b>R'</b> is the other way, and <b>R2</b> is a half turn. <b>L</b> is the left, <b>U</b> the top, <b>D</b> the bottom, <b>F</b> the front and <b>B</b> the back.</p>
+            <h3>Turning it yourself</h3>
+            <p>Drag a sticker to turn its side. Drag anywhere else to look around the back. The letter keys turn it too, and Shift turns the other way.</p>
+          </ps-help>
+          <ps-theme-toggle></ps-theme-toggle>
+        </div>
+      </header>
+      <div class="ps-container ps-panes" id="panes">
+        <div class="ps-pane">
+          <p class="ps-turn" id="status" aria-live="polite"></p>
+          <div class="stage" id="stage"><div class="cube" id="cube" role="img"></div></div>
+          <div class="entry" id="entry">
+            <div class="palette" id="palette" role="group" aria-label="Color to put in"></div>
+            <div class="net" id="net" role="group" aria-label="The cube, unfolded"></div>
+          </div>
+          <p class="ps-hint ps-hint--board" id="hint" aria-live="polite"></p>
+        </div>
+        <div class="ps-pane side" id="solving">
+          <div class="ps-row" id="doing">
+            <button type="button" id="back">Back</button>
+            <button type="button" class="ps-btn--primary" id="next"></button>
+            <button type="button" id="auto" title="Make the turns one after another"></button>
+          </div>
+          <div class="ps-segmented ps-segmented--block" id="way" role="group" aria-label="How to solve it">
+            <button type="button" data-way="quick">Quick</button>
+            <button type="button" data-way="beginner">Beginner's way</button>
+          </div>
+          <div class="ps-panel plan" id="plan"></div>
+          <div class="ps-row tools">
+            <button type="button" id="enter">Enter colors</button>
+            <button type="button" id="scramble">Scramble</button>
+            <button type="button" id="reset">Start solved</button>
+          </div>
+          <h2 class="ps-label" id="turn-label">Turn it yourself</h2>
+          <div class="turns" id="turns" role="group" aria-labelledby="turn-label"></div>
+          <div class="ps-options">
+            <label>Auto scrambles another <span class="ps-switch"><input type="checkbox" id="again" /></span></label>
+          </div>
+        </div>
+        <div class="ps-pane side" id="entering" hidden>
+          <div class="ps-row">
+            <button type="button" class="ps-btn--primary" id="done">Solve this cube</button>
+            <button type="button" id="cancel">Cancel</button>
+            <button type="button" id="clear">Clear</button>
+          </div>
+        </div>
+      </div>
+      <div class="ps-container app-foot">
+        <section class="built-with" aria-labelledby="built-with">
+          <h2 id="built-with">Built with</h2>
+          <div class="plugs">
+            <a class="plug" href="https://bracketdash.github.io/playset/">
+              <img src="https://bracketdash.github.io/hatchlings/images/playset.svg" alt="" width="56" height="56" loading="lazy" />
+              <span><b>Playset</b> The UI kit this solver wears: phone-first controls, light and dark, and a help window, from one stylesheet.</span>
+            </a>
+          </div>
+        </section>
+        <footer class="ps-footer">
+          <p>This is open source. <a href="https://github.com/bracketdash/cube-solver">See it on GitHub</a></p>
+        </footer>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/playset@^1.4/playset.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/playset@^1.4/plugins/utils/playset-utils.js"></script>
+    <script src="https://bracketdash.github.io/hatchlings/speed.js"></script>
+    <script src="cube.js?v=a9a3cdf3"></script>
+    <script src="app.js?v=d80bffae"></script>
+  </body>
+</html>
