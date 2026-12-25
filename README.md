@@ -1,14 +1,13 @@
-# Cube Solver
+# Puzzle Cube
 
-Put in the colors of your 3×3 cube and see how to solve it, one turn at a time. There's a quick way, and the beginner's way with the reasons, so you can learn to do it yourself.
+A 3×3 puzzle cube to turn on the page. It can also show how to solve it, or how to solve your own, one turn at a time: a quick way, or the beginner's way with the reasons, so you can learn to do it yourself.
 
-1. Go here: https://bracketdash.github.io/cube-solver/
-2. Hold your cube with the white middle on top and the green middle toward you, and tap **Enter colors**. Pick a color, then tap everywhere it goes. The picture is the cube unfolded. If something can't be right, it says what and where.
-3. Tap **Solve this cube**. The blue button makes the next turn, and the line under the cube says it in words. Copy it on yours. **Back** takes a turn back, and tapping a move in the list goes straight to it.
-4. **Quick** is about 20 moves. **Beginner's way** goes in stages (white cross, white corners, middle layer, and so on) and says what each part is for. You hold the cube with yellow on top for that one.
-5. Tap **Auto** to have it make the turns by itself. The arrow at the top right makes it go faster. Turn on **Auto scrambles another** and it keeps going.
-
-You can also just play with the one on the page. **Scramble** it, then drag a sticker to turn its side, use the buttons, or press the letters (with Shift for the other way). Drag beside the cube to look around the back.
+1. Go here: https://bracketdash.github.io/puzzle-cube/
+2. Tap **Scramble**, then drag a sticker to turn its side, use the buttons, or press the letters (with Shift for the other way). Drag beside the cube to look around the back. Turn off **Show hints** to solve it on your own.
+3. Got a cube of your own? Hold your cube with the white middle on top and the green middle toward you, and tap **Enter colors**. Pick a color, then tap everywhere it goes. The picture is the cube unfolded. If something can't be right, it says what and where.
+4. Tap **Solve this cube**. The blue button makes the next turn, and the line under the cube says it in words. Copy it on yours. **Back** takes a turn back, and tapping a move in the list goes straight to it.
+5. **Quick** is about 20 moves. **Beginner's way** goes in stages (white cross, white corners, middle layer, and so on) and says what each part is for. You hold the cube with yellow on top for that one.
+6. Tap **Auto** to have it make the turns by itself. The arrow at the top right makes it go faster. Turn on **Auto scrambles another** and it keeps going.
 
 With a keyboard, the arrow keys move around the unfolded cube, and W, R, G, Y, O and B put in a color. Your cube is saved in your browser.
 

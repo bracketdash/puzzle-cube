@@ -1,7 +1,7 @@
-/* Cube Solver: only what's particular to this app.
+/* Puzzle Cube: only what's particular to this app.
    The frame, controls and panels come from Playset (playset.css). */
 
-.stage[hidden], .entry[hidden], .side[hidden], .plan[hidden] { display: none; }
+.stage[hidden], .entry[hidden], .side[hidden], .plan[hidden], #next[hidden], #way[hidden] { display: none; }
 
 [data-color="0"] { --c: #f8f8f4; --ink: #20262c; }
 [data-color="1"] { --c: #bf2026; --ink: #fff; }

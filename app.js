@@ -1,8 +1,8 @@
-/* Cube Solver: the page. The cube and both ways to solve it are in cube.js. */
+/* Puzzle Cube: the page. The cube and both ways to solve it are in cube.js. */
 (() => {
   "use strict";
   const C = window.Cube;
-  const STORAGE_KEY = "cube-solver";
+  const STORAGE_KEY = "puzzle-cube";
   const TURN = 340; // milliseconds a quarter turn takes to show
   const $ = (id) => document.getElementById(id);
   const stageEl = $("stage"), cubeEl = $("cube"), netEl = $("net"), planEl = $("plan");
@@ -19,6 +19,7 @@
   let cube = isCube(saved.cube) ? saved.cube : C.random();
   let way = saved.way === "beginner" ? "beginner" : "quick";
   let again = saved.again === true;
+  let hints = saved.hints !== false;                  // show the way to solve it
   let entered = saved.entered === true;               // the cube came from the player's own colors
   let draft = isDraft(saved.draft) ? saved.draft : null; // the colors being put in, or null
   let paint = 0;                                      // the color to put in next
@@ -43,7 +44,7 @@
   plan = restore(saved.plan);
 
   function save() {
-    Playset.store.write(STORAGE_KEY, { cube, way, again, entered, draft, plan, history: history.list }, { shrink: () => history.halve() });
+    Playset.store.write(STORAGE_KEY, { cube, way, again, hints, entered, draft, plan, history: history.list }, { shrink: () => history.halve() });
   }
 
   const line = () => (plan ? plan.parts.flatMap((p) => p.moves) : []);
@@ -270,22 +271,25 @@
     cubeEl.setAttribute("aria-label", C.isSolved(cube) ? "A solved cube" : `A cube held with ${over() ? "yellow" : "white"} on top and green in front`);
 
     const done = C.isSolved(cube), all = line(), m = nextMove(), hold = `Hold it with ${over() ? "yellow" : "white"} on top and green toward you.`;
+    const quiet = !hints && !auto.on; // it's the player's to work out
     $("status").setAttribute("aria-live", auto.on ? "off" : "polite");
     $("hint").setAttribute("aria-live", auto.on ? "off" : "polite");
-    $("status").textContent = done ? "Solved!" : m === undefined ? "Working it out…" : `Move ${plan.at + 1} of ${all.length}`;
-    $("hint").textContent = done ? "Scramble it, or enter the colors of your own cube." : plan && !plan.at ? hold : m === undefined ? hold : say(m);
+    $("status").textContent = done ? "Solved!" : quiet ? "Solve the cube" : m === undefined ? "Working it out…" : `Move ${plan.at + 1} of ${all.length}`;
+    $("hint").textContent = done ? "Scramble it, or enter the colors of your own cube." : quiet ? "Drag a sticker to turn its side." : plan && !plan.at ? hold : m === undefined ? hold : say(m);
     $("next").textContent = done ? "Solved" : m === undefined ? "Next" : `Next: ${C.MOVES[asHeld(m)]}`;
+    $("next").hidden = $("way").hidden = !hints;
     $("next").disabled = m === undefined || auto.on;
     $("back").disabled = !history.canUndo();
     $("reset").disabled = done;
     $("again").checked = again;
+    $("hints").checked = hints;
     $("way").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.way === way)));
     renderPlan(done);
   }
   const say = (m) => { const h = asHeld(m); return `${SIDES[(h / 3) | 0]}, ${["clockwise", "a half turn", "counterclockwise"][h % 3]}.`; };
 
   function renderPlan(done) {
-    planEl.hidden = !plan || !plan.parts.length;
+    planEl.hidden = !hints || !plan || !plan.parts.length;
     if (planEl.hidden) return;
     let k = 0, now = null;
     const parts = plan.parts.map((p) => { const from = k; k += p.moves.length; const part = { ...p, from, to: k }; if (plan.at >= from && plan.at < k) now = part; return part; });
@@ -369,6 +373,7 @@
   $("reset").addEventListener("click", () => { auto.stop(); entered = false; show(C.solved()); });
   $("enter").addEventListener("click", startEntry);
   $("again").addEventListener("change", (e) => { again = e.target.checked; save(); });
+  $("hints").addEventListener("change", (e) => { hints = e.target.checked; save(); render(); });
 
   $("palette").addEventListener("click", (e) => {
     const b = e.target.closest("[data-color]");
@@ -385,7 +390,7 @@
     if (!C.check(draft).ok) return;
     const next = draft;
     draft = null;
-    entered = true;
+    entered = hints = true; // (they asked for the way to solve it)
     show(next, { keep: !same(next, cube) });
     $("next").focus({ preventScroll: true });
     $("status").scrollIntoView({ block: "nearest" });
