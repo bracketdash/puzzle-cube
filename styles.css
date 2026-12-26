@@ -101,3 +101,11 @@
   .stage { --s: min(98px, (100dvh / var(--ps-zoom) - 236px) / 5.1); }
   .plan { min-height: 168px; }
 }
+
+/* ---------- staying put ---------- */
+
+/* Side by side, the list of turns comes last: it goes away when you turn a side yourself. */
+@media (min-width: 960px) {
+  .ps-panes > .side:not([hidden]) { display: flex; flex-direction: column; }
+  .side > .plan { margin: var(--ps-space-4) 0 0; order: 1; }
+}
