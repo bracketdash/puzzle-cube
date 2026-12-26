@@ -6,8 +6,6 @@
   const TURN = 340; // milliseconds a quarter turn takes to show
   const $ = (id) => document.getElementById(id);
   const stageEl = $("stage"), cubeEl = $("cube"), netEl = $("net"), planEl = $("plan");
-  const rate = () => window.AnimationSpeed?.rate() ?? 1;
-  const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const SIDES = ["Top", "Right side", "Front", "Bottom", "Left side", "Back"];
   const LETTERS = ["W", "R", "G", "Y", "O", "B"];
 
@@ -100,14 +98,13 @@
 
   let settled = 0; // when Auto may go on, after a new scramble
   const auto = Playset.autoplay($("auto"), {
-    rate,
     step() {
       if (draft) return undefined;
       const left = settled - performance.now();
-      if (left > 0) return left * rate();
+      if (left > 0) return left * Playset.speed.rate();
       if (!plan) return 60;
       if (nextMove() === undefined) return undefined;
-      return turn(nextMove()) * rate() + 130;
+      return turn(nextMove()) * Playset.speed.rate() + 130;
     },
     again: () => again && C.isSolved(cube),
     restart: scramble,
@@ -151,9 +148,9 @@
   const stopMoving = () => { moving.forEach((a) => a.cancel()); moving = []; };
   /** Show a turn that's just been made; returns how long it takes. */
   function spin(m) {
-    if (still() || document.hidden || draft) return 0;
+    if (Playset.calm() || document.hidden || draft) return 0;
     stopMoving();
-    const n = C.NORMALS[(m / 3) | 0], turns = [1, 2, -1][m % 3], time = (TURN * (turns === 2 ? 1.5 : 1)) / rate();
+    const n = C.NORMALS[(m / 3) | 0], turns = [1, 2, -1][m % 3], time = (TURN * (turns === 2 ? 1.5 : 1)) / Playset.speed.rate();
     const axis = `${n[0]}, ${-n[1]}, ${n[2]}`;
     for (const { el, at, place } of cubies) {
       if (at[0] * n[0] + at[1] * n[1] + at[2] * n[2] !== 1) continue;
@@ -369,7 +366,7 @@
     save();
     render();
   });
-  $("scramble").addEventListener("click", () => { const on = auto.on; auto.stop(); scramble(); if (on) auto.start(); });
+  $("scramble").addEventListener("click", () => auto.renew(scramble));
   $("reset").addEventListener("click", () => { auto.stop(); entered = false; show(C.solved()); });
   $("enter").addEventListener("click", startEntry);
   $("again").addEventListener("change", (e) => { again = e.target.checked; save(); });
